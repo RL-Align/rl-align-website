@@ -105,3 +105,7 @@ The user requested removal of the entire Performance / With the evidence section
 ## AReaL partner logo, 2026-11-25
 
 - AReaL links to https://areal-ai.io/. The official navbar icon is vendored unchanged from [the AReaL website](https://github.com/areal-project/areal-project.github.io/blob/81680125ee1c86ca32389469e34adfff9536f3cb/static/img/areal/areal-logo.png), with the AReaL name alongside it, matching the official navbar treatment. It is served locally with the rest of the site assets.
+
+## verl partner logo, 2026-12-04
+
+- verl links to https://verl-project.github.io/. Its official documentation logo is vendored unchanged from [verl-project/verl](https://github.com/verl-project/verl/blob/a36088ec1cc5d5d7c5752876ce67df1a54da1adb/docs/_static/logo.png) (Git blob `6a3b61308d73eb72071eaec8c95544ab36cd3970`). The partner entry displays the logo beside the project name and serves it locally.
