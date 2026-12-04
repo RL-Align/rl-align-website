@@ -108,7 +108,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
 .partner-ascend img { width: 150px; filter: brightness(0) invert(1); }
 .partner-areal, .partner-verl { gap: 10px; white-space: nowrap; font: 500 1.875rem/1 var(--font); letter-spacing: -.03em; }
 .partner-areal img { width: 44px; flex: none; }
-.partner-verl { color: #fff; opacity: 1; }
+.partner-verl { color: #fff; opacity: 1; font-size: 3rem; }
 .section { padding-block: 112px; }
 .principles-intro { display: grid; grid-template-columns: 1fr 1fr; align-items: end; column-gap: 90px; }
 .principles-intro .eyebrow { grid-column: 1/-1; margin-bottom: 28px; }
@@ -259,6 +259,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [tabindex]:focus-v
   .partner-amd img { width: 116px; }
   .partner-moore img { width: 165px; }
   .partner-areal, .partner-verl { gap: 8px; font-size: 1.5rem; }
+  .partner-verl { font-size: 2.25rem; }
   .partner-areal img { width: 36px; }
   .section { padding-block: 70px; }
   .principles-intro, .section-heading { grid-template-columns: 1fr; gap: 23px; }
