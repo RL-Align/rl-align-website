@@ -109,3 +109,9 @@ The user requested removal of the entire Performance / With the evidence section
 ## verl partner wordmark, 2026-12-04
 
 - Per the user's requested presentation, verl is shown as lowercase white text without an icon, linking to https://verl-project.github.io/. It uses the site's bundled font and remains immediately after AReaL.
+
+## verl-omni partner wordmark, 2026-12-28
+
+- Added after verl at the project maintainer’s request, following the MiniMax H3 collaboration documented in [verl-omni × RL-Kernel](https://verl-project.github.io/posts/2026-12-25-rl-kernel-zero-mismatch-minimax-h3/).
+- Links to https://github.com/verl-project/verl-omni. The white text wordmark uses the site’s bundled font; no new logo asset or runtime dependency is introduced.
+- verl-omni is the multimodal RL training framework. vLLM-Omni is the rollout engine used in this integration; this addition does not add vLLM or vLLM-Omni to the partner list.
