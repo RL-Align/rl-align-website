@@ -39,7 +39,6 @@
 .story-hero { grid-template-columns: 1.25fr 1fr; gap: 5%; }
 .story-hero h1 { margin-block: 30px; }
 .story-hero em { font-style: normal; }
-:lang(zh-CN) .story-hero h1 { font-size: clamp(2rem,4.6vw,4.25rem); line-height: 1.28; letter-spacing: -.025em; }
 .dateline { margin-top: 3px; }
 .reading-bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 24px; padding: 0 2px; min-height: 62px; background: var(--bg); border-block: 1px solid var(--line); font-size: .975rem; font-weight: 400; }
 .reading-bar summary { cursor: pointer; list-style: none; display: flex; gap: 12px; align-items: center; min-height: 48px; }
@@ -51,20 +50,14 @@
 .reading-bar details a:hover { background: var(--surface-raised); }
 .reading-bar details span, .where { color: var(--dim); }
 .where { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
-.languages { margin-left: auto; display: flex; gap: 20px; align-items: center; }
-.languages a { white-space: nowrap; padding-block: 12px; color: var(--muted); }
-.languages [aria-current] { color: var(--accent); }
 .progress { position: absolute; bottom: -1px; height: 2px; inset-inline: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); }
 .prose, .end-links { max-width: 710px; margin-inline: auto; }
 .prose { color: #d7d6d2; font: 400 clamp(1.14rem,1.52vw,1.3rem)/1.75 var(--font); padding: 64px 0; overflow-wrap: anywhere; }
-.prose:lang(zh-CN) { font-size: clamp(1.06rem,1.4vw,1.17rem); line-height: 1.95; }
 .prose p + p { margin-top: 1.1em; }
 .prose h2 { margin: 2.2em 0 .85em; border-top: 1px solid var(--line); padding-top: 32px; color: var(--ink); font-size: clamp(1.8rem,3.25vw,2.8rem); line-height: 1.2; text-wrap: balance; }
 .prose h2 span { display: block; font-size: .95rem; color: var(--accent); margin-bottom: 14px; letter-spacing: .06em; }
-.prose h2:lang(zh-CN) { font-size: clamp(1.5rem,2.8vw,2.2rem); line-height: 1.45; }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 .prose .dedication { color: var(--muted); font-style: italic; margin-bottom: 2em; }
-.prose .dedication:lang(zh-CN) { font-style: normal; }
 .prose blockquote { color: var(--ink); font-size: 1.42em; line-height: 1.46; letter-spacing: -.018em; margin: 1.5em 0; padding-left: 24px; border-left: 2px solid var(--accent); }
 .prose .signature { font-size: 1.4em; color: var(--ink); }
 .prose .signature + p { margin-top: 0; font-size: .88em; color: var(--muted); }
@@ -87,7 +80,6 @@
   .cover { width: min(100%,460px); margin-inline: auto; }
   .story-hero .cover { width: min(87%,360px); }
   .story-hero h1 { margin: 20px 0; font-size: clamp(2.4rem,10vw,4rem); }
-  .story-hero:lang(zh-CN) h1 { font-size: clamp(1.7rem,7.8vw,3.2rem); }
   .credit { margin-top: 20px; }
   .reading-bar { min-height: 54px; gap: 14px; }
   .where { display: none; }

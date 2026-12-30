@@ -90,27 +90,17 @@ fn build_stories(root: &Path, site: &BTreeMap<String, String>) -> Result<Vec<(St
         meta.insert("BASE_PATH".into(), site["BASE_PATH"].clone());
         meta.insert("NUMBER".into(), number.into());
         meta.insert("SLUG".into(), slug.into());
-        let translated = folder.join("zh.html").is_file();
-        let zh_link = if translated {
-            r#"<a lang="zh-CN" hreflang="zh-CN" href="{{BASE_PATH}}/stories/{{SLUG}}/zh/">读中文版 <span aria-hidden="true">→</span></a>"#
-        } else { "" };
-        entries.push(render(&entry.replace("<!-- ZH_LINK -->", zh_link), &meta)?);
-        for (file, lang, path, title) in [
-            ("en.html", "en", "", "TITLE"),
-            ("zh.html", "zh-CN", "/zh", "TITLE_ZH"),
-        ] {
-            if lang == "zh-CN" && !translated { continue; }
-            let mut values = site.clone();
-            values.extend(meta.clone());
-            values.insert("STORY_LANG".into(), lang.into());
-            values.insert("STORY_TITLE".into(), meta.get(title).ok_or_else(|| format!("Missing {title} for {slug}"))?.clone());
-            let body = fs::read_to_string(folder.join(file))?;
-            let html = render(&layout.replace("<!-- STORY -->", &body), &values)?;
-            pages.push((format!("stories/{slug}{path}"), html));
-        }
+        entries.push(render(&entry, &meta)?);
+
+        let mut values = site.clone();
+        values.extend(meta);
+        let title = values.get("TITLE").ok_or_else(|| format!("Missing title for {slug}"))?.clone();
+        values.insert("STORY_TITLE".into(), title);
+        let body = fs::read_to_string(folder.join("en.html"))?;
+        let html = render(&layout.replace("<!-- STORY -->", &body), &values)?;
+        pages.push((format!("stories/{slug}"), html));
     }
     let mut values = site.clone();
-    values.insert("STORY_LANG".into(), "en".into());
     values.insert("STORY_TITLE".into(), "Stories".into());
     let archive = render(&layout.replace("<!-- STORY -->", &index), &values)?;
     pages.push(("stories".into(), archive.replace("<!-- ENTRIES -->", &entries.concat())));
