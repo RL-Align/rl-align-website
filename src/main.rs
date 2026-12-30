@@ -62,6 +62,51 @@ fn copy_assets(source: &Path, target: &Path) -> io::Result<()> {
     Ok(())
 }
 
+fn build_stories(root: &Path, site: &BTreeMap<String, String>) -> Result<Vec<(String, String)>> {
+    let dir = root.join("templates/stories");
+    let layout = fs::read_to_string(dir.join("layout.html"))?;
+    let index = fs::read_to_string(dir.join("index.html"))?;
+    let entry = fs::read_to_string(dir.join("entry.html"))?;
+    let mut folders = Vec::new();
+    for item in fs::read_dir(&dir)? {
+        let item = item?;
+        if item.file_type()?.is_dir() { folders.push(item.path()); }
+    }
+    // Prefixes are permanent publication numbers, not positions in the archive.
+    folders.sort();
+    let mut pages = Vec::new();
+    let mut entries = Vec::new();
+    let mut numbers = std::collections::BTreeSet::new();
+    let mut slugs = std::collections::BTreeSet::new();
+    for folder in folders.iter().rev() {
+        let name = folder.file_name().and_then(|s| s.to_str()).ok_or("Invalid story directory")?;
+        let (number, slug) = name.split_once('-').ok_or("Expected NNN-story-slug")?;
+        if number.len() != 3 || !number.bytes().all(|b| b.is_ascii_digit())
+            || slug.is_empty() || !slug.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            || !numbers.insert(number) || !slugs.insert(slug) {
+            return Err(format!("Invalid or duplicate story number or slug: {name}").into());
+        }
+        let mut meta = read_config(&folder.join("story.conf"))?;
+        meta.insert("BASE_PATH".into(), site["BASE_PATH"].clone());
+        meta.insert("NUMBER".into(), number.into());
+        meta.insert("SLUG".into(), slug.into());
+        entries.push(render(&entry, &meta)?);
+
+        let mut values = site.clone();
+        values.extend(meta);
+        let title = values.get("TITLE").ok_or_else(|| format!("Missing title for {slug}"))?.clone();
+        values.insert("STORY_TITLE".into(), title);
+        let body = fs::read_to_string(folder.join("en.html"))?;
+        let html = render(&layout.replace("<!-- STORY -->", &body), &values)?;
+        pages.push((format!("stories/{slug}"), html));
+    }
+    let mut values = site.clone();
+    values.insert("STORY_TITLE".into(), "Stories".into());
+    let archive = render(&layout.replace("<!-- STORY -->", &index), &values)?;
+    pages.push(("stories".into(), archive.replace("<!-- ENTRIES -->", &entries.concat())));
+    Ok(pages)
+}
+
 fn build(root: &Path, check_only: bool) -> Result<()> {
     let mut values = read_config(&root.join("site.conf"))?;
     values.insert("BASE_PATH".to_owned(), normalize_base_path(&env::var("BASE_PATH").unwrap_or_default())?);
@@ -70,7 +115,8 @@ fn build(root: &Path, check_only: bool) -> Result<()> {
     }
     let index = render(&fs::read_to_string(root.join("templates/index.html"))?, &values)?;
     let not_found = render(&fs::read_to_string(root.join("templates/404.html"))?, &values)?;
-    for asset in ["site.css", "site.js", "infinity.js", "rl-align-logo.png", "alignment-chrome.webp", "favicon.svg", "architecture.png", "architecture-overview.svg", "architecture-overview-mobile.svg", "fonts/hanken-grotesk-latin-variable.woff2", "fonts/OFL-Hanken-Grotesk.txt", "partners/vime.jpg", "partners/amd.svg", "partners/moore-threads.png", "partners/ascend.svg", "partners/areal.png"] {
+    let stories = build_stories(root, &values)?;
+    for asset in ["stories.css", "stories.js", "postcard-2026.svg", "site.css", "site.js", "infinity.js", "rl-align-logo.png", "alignment-chrome.webp", "favicon.svg", "architecture.png", "architecture-overview.svg", "architecture-overview-mobile.svg", "fonts/hanken-grotesk-latin-variable.woff2", "fonts/OFL-Hanken-Grotesk.txt", "partners/vime.jpg", "partners/amd.svg", "partners/moore-threads.png", "partners/ascend.svg", "partners/areal.png"] {
         if !root.join("assets").join(asset).is_file() { return Err(format!("Missing asset: {}", asset).into()); }
     }
     if !check_only {
@@ -78,6 +124,11 @@ fn build(root: &Path, check_only: bool) -> Result<()> {
         fs::create_dir_all(&output)?;
         fs::write(output.join("index.html"), index)?;
         fs::write(output.join("404.html"), not_found)?;
+        for (route, page) in stories {
+            let directory = output.join(route);
+            fs::create_dir_all(&directory)?;
+            fs::write(directory.join("index.html"), page)?;
+        }
         copy_assets(&root.join("assets"), &output.join("assets"))?;
         println!("Built RL-Align website → {}", output.display());
     } else { println!("Configuration, templates, and required assets are valid."); }

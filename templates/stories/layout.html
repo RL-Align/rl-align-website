@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{STORY_TITLE}} | RL-Align</title>
+  <meta name="theme-color" content="#060609">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="{{STORY_TITLE}} | RL-Align">
+  <link rel="icon" href="{{BASE_PATH}}/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="{{BASE_PATH}}/assets/fonts/hanken-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{BASE_PATH}}/assets/site.css">
+  <link rel="stylesheet" href="{{BASE_PATH}}/assets/stories.css">
+  <script defer src="{{BASE_PATH}}/assets/site.js"></script>
+  <script defer src="{{BASE_PATH}}/assets/stories.js"></script>
+</head>
+<body class="story-page" id="top">
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1.01 1.72 2.65 1.22 3.3.93.1-.73.4-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.08 1.16A10.74 10.74 0 0 1 12 6.13c.95 0 1.9.13 2.8.38 2.14-1.46 3.08-1.16 3.08-1.16.61 1.55.23 2.7.12 2.98.71.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{BASE_PATH}}/" aria-label="RL-Align home"><img src="{{BASE_PATH}}/assets/rl-align-logo.png" width="44" height="44" alt=""><span>RL-Align</span></a>
+      <button class="menu-button" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="Main navigation">
+        <div class="nav-links"><a href="{{DOCS_URL}}">Docs</a><a href="{{BLOG_URL}}">Blog</a><a href="{{BASE_PATH}}/stories/" aria-current="true">Stories</a><a href="{{BASE_PATH}}/#community">Community</a></div>
+        <div class="nav-socials" role="group" aria-label="Social links">
+          <a class="nav-icon" href="{{X_URL}}" target="_blank" rel="noopener noreferrer" aria-label="RL-Align on X (opens in a new tab)" title="X"><img src="{{BASE_PATH}}/assets/social/x-twitter.svg" width="24" height="24" alt=""></a>
+          <a class="nav-icon" href="{{SLACK_URL}}" target="_blank" rel="noopener noreferrer" aria-label="Join RL-Align on Slack (opens in a new tab)" title="Slack"><img src="{{BASE_PATH}}/assets/social/slack.svg" width="24" height="24" alt=""></a>
+          <a class="nav-icon" href="{{LINKEDIN_URL}}" target="_blank" rel="noopener noreferrer" aria-label="RL-Align on LinkedIn (opens in a new tab)" title="LinkedIn"><img src="{{BASE_PATH}}/assets/social/linkedin-in.svg" width="23" height="23" alt=""></a>
+          <a class="nav-icon" href="{{REPO_URL}}" target="_blank" rel="noopener noreferrer" aria-label="RL-Kernel on GitHub (opens in a new tab)" title="GitHub"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell">
+<!-- STORY -->
+  </main>
+  <footer class="footer shell">
+    <a class="brand" href="{{ORG_URL}}"><img src="{{BASE_PATH}}/assets/rl-align-logo.png" width="35" height="35" alt=""><span>RL-Align</span></a>
+    <p class="footer-copyright">© 2026 RL-Align Team. All rights reserved.</p>
+    <div class="footer-links"><a href="{{REPO_URL}}/blob/main/LICENSE">Apache 2.0</a><a href="{{ORG_URL}}">GitHub <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+  </footer>
+</body>
+</html>
