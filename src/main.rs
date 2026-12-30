@@ -62,6 +62,61 @@ fn copy_assets(source: &Path, target: &Path) -> io::Result<()> {
     Ok(())
 }
 
+fn build_stories(root: &Path, site: &BTreeMap<String, String>) -> Result<Vec<(String, String)>> {
+    let dir = root.join("templates/stories");
+    let layout = fs::read_to_string(dir.join("layout.html"))?;
+    let index = fs::read_to_string(dir.join("index.html"))?;
+    let entry = fs::read_to_string(dir.join("entry.html"))?;
+    let mut folders = Vec::new();
+    for item in fs::read_dir(&dir)? {
+        let item = item?;
+        if item.file_type()?.is_dir() { folders.push(item.path()); }
+    }
+    // Prefixes are permanent publication numbers, not positions in the archive.
+    folders.sort();
+    let mut pages = Vec::new();
+    let mut entries = Vec::new();
+    let mut numbers = std::collections::BTreeSet::new();
+    let mut slugs = std::collections::BTreeSet::new();
+    for folder in folders.iter().rev() {
+        let name = folder.file_name().and_then(|s| s.to_str()).ok_or("Invalid story directory")?;
+        let (number, slug) = name.split_once('-').ok_or("Expected NNN-story-slug")?;
+        if number.len() != 3 || !number.bytes().all(|b| b.is_ascii_digit())
+            || slug.is_empty() || !slug.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+            || !numbers.insert(number) || !slugs.insert(slug) {
+            return Err(format!("Invalid or duplicate story number or slug: {name}").into());
+        }
+        let mut meta = read_config(&folder.join("story.conf"))?;
+        meta.insert("BASE_PATH".into(), site["BASE_PATH"].clone());
+        meta.insert("NUMBER".into(), number.into());
+        meta.insert("SLUG".into(), slug.into());
+        let translated = folder.join("zh.html").is_file();
+        let zh_link = if translated {
+            r#"<a lang="zh-CN" hreflang="zh-CN" href="{{BASE_PATH}}/stories/{{SLUG}}/zh/">读中文版 <span aria-hidden="true">→</span></a>"#
+        } else { "" };
+        entries.push(render(&entry.replace("<!-- ZH_LINK -->", zh_link), &meta)?);
+        for (file, lang, path, title) in [
+            ("en.html", "en", "", "TITLE"),
+            ("zh.html", "zh-CN", "/zh", "TITLE_ZH"),
+        ] {
+            if lang == "zh-CN" && !translated { continue; }
+            let mut values = site.clone();
+            values.extend(meta.clone());
+            values.insert("STORY_LANG".into(), lang.into());
+            values.insert("STORY_TITLE".into(), meta.get(title).ok_or_else(|| format!("Missing {title} for {slug}"))?.clone());
+            let body = fs::read_to_string(folder.join(file))?;
+            let html = render(&layout.replace("<!-- STORY -->", &body), &values)?;
+            pages.push((format!("stories/{slug}{path}"), html));
+        }
+    }
+    let mut values = site.clone();
+    values.insert("STORY_LANG".into(), "en".into());
+    values.insert("STORY_TITLE".into(), "Stories".into());
+    let archive = render(&layout.replace("<!-- STORY -->", &index), &values)?;
+    pages.push(("stories".into(), archive.replace("<!-- ENTRIES -->", &entries.concat())));
+    Ok(pages)
+}
+
 fn build(root: &Path, check_only: bool) -> Result<()> {
     let mut values = read_config(&root.join("site.conf"))?;
     values.insert("BASE_PATH".to_owned(), normalize_base_path(&env::var("BASE_PATH").unwrap_or_default())?);
@@ -70,19 +125,7 @@ fn build(root: &Path, check_only: bool) -> Result<()> {
     }
     let index = render(&fs::read_to_string(root.join("templates/index.html"))?, &values)?;
     let not_found = render(&fs::read_to_string(root.join("templates/404.html"))?, &values)?;
-    let story_layout = fs::read_to_string(root.join("templates/stories/layout.html"))?;
-    let mut stories = Vec::new();
-    for (route, source, lang, title) in [
-        ("stories", "index", "en", "Stories"),
-        ("stories/2026-year-in-review", "2026-en", "en", "The First Year of RL-Kernel"),
-        ("stories/2026-year-in-review/zh", "2026-zh", "zh-CN", "RL-Kernel 的第一年（2026）"),
-    ] {
-        let page = fs::read_to_string(root.join(format!("templates/stories/{source}.html")))?;
-        values.insert("STORY_LANG".into(), lang.into());
-        values.insert("STORY_TITLE".into(), title.into());
-        let template = story_layout.replace("<!-- STORY -->", &page);
-        stories.push((route, render(&template, &values)?));
-    }
+    let stories = build_stories(root, &values)?;
     for asset in ["stories.css", "stories.js", "postcard-2026.svg", "site.css", "site.js", "infinity.js", "rl-align-logo.png", "alignment-chrome.webp", "favicon.svg", "architecture.png", "architecture-overview.svg", "architecture-overview-mobile.svg", "fonts/hanken-grotesk-latin-variable.woff2", "fonts/OFL-Hanken-Grotesk.txt", "partners/vime.jpg", "partners/amd.svg", "partners/moore-threads.png", "partners/ascend.svg", "partners/areal.png"] {
         if !root.join("assets").join(asset).is_file() { return Err(format!("Missing asset: {}", asset).into()); }
     }
