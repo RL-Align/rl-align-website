@@ -70,7 +70,20 @@ fn build(root: &Path, check_only: bool) -> Result<()> {
     }
     let index = render(&fs::read_to_string(root.join("templates/index.html"))?, &values)?;
     let not_found = render(&fs::read_to_string(root.join("templates/404.html"))?, &values)?;
-    for asset in ["site.css", "site.js", "infinity.js", "rl-align-logo.png", "alignment-chrome.webp", "favicon.svg", "architecture.png", "architecture-overview.svg", "architecture-overview-mobile.svg", "fonts/hanken-grotesk-latin-variable.woff2", "fonts/OFL-Hanken-Grotesk.txt", "partners/vime.jpg", "partners/amd.svg", "partners/moore-threads.png", "partners/ascend.svg", "partners/areal.png"] {
+    let story_layout = fs::read_to_string(root.join("templates/stories/layout.html"))?;
+    let mut stories = Vec::new();
+    for (route, source, lang, title) in [
+        ("stories", "index", "en", "Stories"),
+        ("stories/2026-year-in-review", "2026-en", "en", "The First Year of RL-Kernel"),
+        ("stories/2026-year-in-review/zh", "2026-zh", "zh-CN", "RL-Kernel 的第一年（2026）"),
+    ] {
+        let page = fs::read_to_string(root.join(format!("templates/stories/{source}.html")))?;
+        values.insert("STORY_LANG".into(), lang.into());
+        values.insert("STORY_TITLE".into(), title.into());
+        let template = story_layout.replace("<!-- STORY -->", &page);
+        stories.push((route, render(&template, &values)?));
+    }
+    for asset in ["stories.css", "stories.js", "postcard-2026.svg", "site.css", "site.js", "infinity.js", "rl-align-logo.png", "alignment-chrome.webp", "favicon.svg", "architecture.png", "architecture-overview.svg", "architecture-overview-mobile.svg", "fonts/hanken-grotesk-latin-variable.woff2", "fonts/OFL-Hanken-Grotesk.txt", "partners/vime.jpg", "partners/amd.svg", "partners/moore-threads.png", "partners/ascend.svg", "partners/areal.png"] {
         if !root.join("assets").join(asset).is_file() { return Err(format!("Missing asset: {}", asset).into()); }
     }
     if !check_only {
@@ -78,6 +91,11 @@ fn build(root: &Path, check_only: bool) -> Result<()> {
         fs::create_dir_all(&output)?;
         fs::write(output.join("index.html"), index)?;
         fs::write(output.join("404.html"), not_found)?;
+        for (route, page) in stories {
+            let directory = output.join(route);
+            fs::create_dir_all(&directory)?;
+            fs::write(directory.join("index.html"), page)?;
+        }
         copy_assets(&root.join("assets"), &output.join("assets"))?;
         println!("Built RL-Align website → {}", output.display());
     } else { println!("Configuration, templates, and required assets are valid."); }

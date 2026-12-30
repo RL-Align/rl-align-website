@@ -26,16 +26,22 @@ def check_url(value, parent):
 
 
 class Page(HTMLParser):
+    def __init__(self, parent):
+        super().__init__()
+        self.parent = parent
+
     def handle_starttag(self, tag, attrs):
         for name, value in attrs:
             if name in ("href", "src", "poster") and value:
-                check_url(value, root)
+                check_url(value, self.parent)
 
 
-for name in ("index.html", "404.html"):
-    text = (root / name).read_text()
-    assert "{{" not in text, f"Unrendered template in {name}"
-    Page().feed(text)
+for name in ("index.html", "404.html", "stories/index.html"):
+    assert (root / name).is_file(), f"Missing page: {name}"
+for page in root.rglob("*.html"):
+    text = page.read_text()
+    assert "{{" not in text, f"Unrendered template in {page}"
+    Page(page.parent).feed(text)
 for css in (root / "assets").glob("*.css"):
     for url in re.findall(r"url\([\"']?([^\)\"']+)[\"']?\)", css.read_text()):
         check_url(url, css.parent)

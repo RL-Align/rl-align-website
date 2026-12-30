@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460">
+  <title>RL-Align, Singapore — December 2026</title>
+  <defs>
+    <filter id="paper">
+      <feTurbulence baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="wave" d="M0 0q16 -8 32 0t32 0t32 0t32 0t32 0"/>
+    <path id="loop" d="M0 0C85 -110 128 -126 185 -106C292 -67 263 79 177 102C99 123 55 59 0 0C-85 -110 -128 -126 -185 -106C-292 -67 -263 79 -177 102C-99 123 -55 59 0 0Z"/>
+    <g id="band" fill="none" stroke-width="2">
+      <use href="#loop"/><use href="#loop" transform="rotate(2) scale(.989 .98)"/>
+      <use href="#loop" transform="rotate(4) scale(.978 .96)"/><use href="#loop" transform="rotate(6) scale(.967 .94)"/>
+      <use href="#loop" transform="rotate(8) scale(.956 .92)"/><use href="#loop" transform="rotate(10) scale(.945 .9)"/>
+      <use href="#loop" transform="rotate(12) scale(.934 .88)"/><use href="#loop" transform="rotate(14) scale(.923 .86)"/>
+    </g>
+  </defs>
+  <rect width="720" height="460" fill="#efe6d2"/>
+  <rect width="720" height="460" filter="url(#paper)" opacity=".23"/>
+  <g font-family="monospace" fill="#312922">
+    <text x="35" y="50" font-size="18" letter-spacing="2">RL-ALIGN</text>
+    <text x="35" y="76" font-size="13" letter-spacing="1.5">COMMUNITY POSTCARD</text>
+    <text x="35" y="427" font-size="14" letter-spacing="2">SINGAPORE</text>
+    <text x="685" y="427" text-anchor="end" font-size="14" letter-spacing="2">DEC 2026</text>
+  </g>
+  <g transform="translate(357 235) rotate(-18)">
+    <use href="#band" stroke="#d74713"/>
+    <use href="#band" stroke="#e7581b" transform="rotate(16) scale(.912 .84)"/>
+    <use href="#band" stroke="#f06c2a" transform="rotate(32) scale(.83 .7)"/>
+  </g>
+  <g transform="translate(586 26)">
+    <rect x="0" y="0" width="102" height="114" fill="#231f1d" stroke="#eee6d4" stroke-width="7" stroke-dasharray="4 6"/>
+    <rect x="9" y="9" width="84" height="96" stroke="#efdfc3" fill="none"/>
+    <path fill="#ff773e" d="M51 15Q53 51 87 53Q53 55 51 91Q49 55 15 53Q49 51 51 15"/>
+    <text x="51" y="98" text-anchor="middle" font-size="12" font-family="monospace" letter-spacing="3" fill="#efe6d2">2026</text>
+  </g>
+  <g fill="none" stroke="#3e362c" stroke-width="2" opacity=".74" transform="translate(467 74) rotate(-7)">
+    <use href="#wave"/><use href="#wave" y="9"/><use href="#wave" y="18"/><use href="#wave" y="27"/>
+  </g>
+</svg>
