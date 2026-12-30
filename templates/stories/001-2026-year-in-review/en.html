@@ -36,9 +36,9 @@
       </div>
       <div class="prose">
         <p id="p2" class="dedication">For every maintainer, contributor, and partner of the RL-Align community and RL-Kernel.</p>
-        <p id="p3">A few days ago, at a team meeting, we got to talking about writing down the story of RL-Kernel’s first year. With 2026 drawing to a close, we wanted to give everyone who’d been part of it something to look back on.</p>
+        <p id="p3">A few days ago, at a team meeting, we got to talking about writing down the story of RL-Kernel’s first year. With 2026 drawing to a close, we wanted to look back on the year together and give everyone who’d been part of it a keepsake.</p>
         <p id="p4">So I started going back through more than half a year of chat logs.</p>
-        <p id="p5">I hadn’t expected so many half-forgotten details to come rushing back. Some of the things people said still make me laugh. And a few perfectly ordinary conversations ended up changing the course of RL-Kernel.</p>
+        <p id="p5">I hadn’t expected so many half-forgotten details to come rushing back. Some of those exchanges are still a delight to read. And a few conversations that seemed perfectly ordinary at the time ended up changing the course of RL-Kernel.</p>
         <p id="p6">Some friends who joined just to give it a try are now maintainers leading entire parts of the project.</p>
         <p id="p7">To tell that story, I’ll have to go back to February.</p>
         <h2 id="chapter-1"><span aria-hidden="true">01</span>Prologue: A private repository</h2>
@@ -46,7 +46,7 @@
         <p id="p10">Somewhere along the way, I started wondering: if we could speed up inference by optimizing the underlying operators, what problems in reinforcement learning could we tackle the same way?</p>
         <p id="p11">The idea was pretty simple back then. I wanted to build a library of low-level operators for RL that would work on different kinds of hardware. AI infrastructure engineers could use it directly, RL researchers could experiment with it, and people interested in kernel programming could come and contribute.</p>
         <p id="p12">I created a private repository under my own GitHub account and started trying things out.</p>
-        <p id="p13">Over the next two months, the repo gradually filled up with code and, in equal measure, TODOs.</p>
+        <p id="p13">Over the next two months, I gradually added some code to the repo, along with a few TODOs.</p>
         <p id="p14">That was the earliest version of RL-Kernel.</p>
         <p id="p15">If you’d told me then that in a few months we’d be working with open-source communities and chip vendors on train–rollout consistency across hardware platforms and post-training frameworks, I’d probably have said you had an even wilder imagination than I did.</p>
         <h2 id="chapter-2"><span aria-hidden="true">02</span>Friends who were in from the start</h2>
@@ -57,7 +57,7 @@
         <p id="p21">“Give me a task first,” he said.</p>
         <p id="p22">“Just come on in,” I said. “I need you.”</p>
         <p id="p23">He sent me his email address.</p>
-        <p id="p24">I told Siru to come put his kernel programming skills to work on our project.</p>
+        <p id="p24">I invited Siru to put his kernel programming skills to work on the project.</p>
         <p id="p25">“Sure,” he said. “Reinforcement learning kernels. Sounds pretty fancy.”</p>
         <p id="p26">Ethan went straight to the architecture. I told him we’d have to think about supporting multiple platforms and heterogeneous computing.</p>
         <p id="p27">“Are we writing a Triton version of every operator?” he asked.</p>
@@ -72,7 +72,7 @@
         <p id="p36">We came up with two or three names and put them to a vote. The community became RL-Align. As for the project, we all liked the sound of RL-Kernel, so that settled it.</p>
         <p id="p37">We went with Ethan’s design for the logo.</p>
         <p id="p38">I’ve always thought it looked really cool. I even gave it a name once: “The Flame Circuit.”</p>
-        <p id="p39">The flame on the left has the energy and passion of an engine humming away under the hood. On the right, the traces and chip contacts have a precise geometry to them. Put the two together and you get both the grit of squeezing performance out of hardware and a little bit of geek romance.</p>
+        <p id="p39">The flame on the left stands for energy, passion, and the vitality of the underlying engine. On the right, the circuit traces and chip contacts have a precise geometric beauty. Together, they capture the thrill of squeezing every bit of performance out of the hardware, with a touch of geeky romance.</p>
         <p id="p40">Everything was ready. The countdown began.</p>
         <p id="p41">On June 6, 2026, we open-sourced RL-Kernel.</p>
         <h2 id="chapter-3"><span aria-hidden="true">03</span>Our first lesson in open source: Listen</h2>
@@ -81,14 +81,14 @@
         <p id="p45">Jiajie told me in the group chat that KJ worked on RL and ML systems and had started a project called RL.cu.</p>
         <p id="p46">“It must be fate,” I said. “We’ve got to get him in here to build RL-Kernel with us.”</p>
         <p id="p47">That turned out to be a very good call. KJ became central to much of what we did, especially the work on DeepSeek-V4 and V4.1 a few months later. We’ll get to that.</p>
-        <p id="p48">Around the same time, Zhang Jian joined us and started picking up WS1 and WS2 tasks, working on operators for Ascend. Chen Yang came aboard later, and together they led our early work on Ascend.</p>
+        <p id="p48">Around the same time, Zhang Jian joined us and started working on Ascend operators as part of WS1 and WS2. Chen Yang joined later, and the two of them shared responsibility for our early work on Ascend.</p>
         <p id="p49">We now had CUDA and Ascend development going in parallel.</p>
         <p id="p50">Going public also meant we were meeting more engineers and researchers working on real online RL systems. Talking to them brought us back to a fundamental question.</p>
         <p id="p51">What problem did we actually want RL-Kernel to solve?</p>
         <p id="p52">Two conversations have stayed with me.</p>
-        <p id="p53">A friend who ran an online RL cluster told me his team was trying to get training and inference to agree. If RL-Kernel was interested in exploring that, maybe we could work together down the road.</p>
+        <p id="p53">A friend who ran an online RL cluster told me their team was trying to get training and inference to agree. If we wanted to explore that problem with RL-Kernel, there might be a chance for us to work together down the road.</p>
         <p id="p54">Another time, Xinyang dropped a screenshot into the group chat. A friend working on large models had heard about the project and given us a pretty blunt assessment.</p>
-        <p id="p55">The gist was that if all we were doing was writing kernels, he wasn’t sure how useful that would be. Now, if we could get training and rollout to agree, that would be something.</p>
+        <p id="p55">The gist was that if all we were doing was writing kernels, he wasn’t sure how useful that would be. But if we could get training and rollout to agree, he thought we’d be onto something.</p>
         <p id="p56">As it happened, a few kernels were the best thing we had to show for ourselves.</p>
         <p id="p57">When different people bring up the same problem independently, it’s probably worth taking a serious look.</p>
         <p id="p58">Xiaosong and Jiajie said, “Well, we’ve got to do it.”</p>
@@ -125,11 +125,11 @@
         <p id="p89">Kaiyuan later recommended RL-Kernel to vime’s core maintainers and let them know we’d love to work with them.</p>
         <p id="p90">Around then we held our first public livestream to walk everyone through Roadmap #83.</p>
         <p id="p91">That livestream brought another important person into the community: Chutian.</p>
-        <p id="p92">Chutian had extensive experience with distributed communication and systems for large models. He brought up things we hadn’t thought through, including how to design an ablation matrix.</p>
+        <p id="p92">Chutian had extensive experience with communications and systems for large models. He brought fresh perspectives on questions we hadn’t fully thought through, including how to design an ablation matrix.</p>
         <p id="p93">If training and rollout disagree after you’ve swapped out several operators and changed the parallel layout all at once, where do you even start looking?</p>
         <p id="p94">With systematic ablations, we could narrow down the search until we found the exact point where the numbers began to diverge. That approach helped shape the way we validate RL-Kernel.</p>
         <p id="p95">Xiaosong invited a few more close friends to join us. One of them was Huihong.</p>
-        <p id="p96">My first impression of Huihong was that he was exceptionally polite, a real gentleman. I had no idea how often he’d turn up in the story of our community.</p>
+        <p id="p96">My first impression of Huihong was that he was exceptionally polite, a real gentleman. Back then I had no idea how much of our community’s story he’d be part of.</p>
         <p id="p97">Even now, I sometimes ask Xiaosong:</p>
         <blockquote id="p98">“Got any more friends? Another one like Huihong would do nicely.”</blockquote>
         <p id="p99">We also met Xingyi, who works in robotics. He’s someone we’ll be counting on as we explore embodied AI.</p>
@@ -141,7 +141,7 @@
         <p id="p105">And so on.</p>
         <p id="p106">Xiaosong keeps a low profile, but few people I know have gone as deep into kernels and low-level performance optimization as he has. He’s also the reason a lot of people found their way to RL-Kernel.</p>
         <p id="p107">I feel very lucky that we became teammates, and brothers too.</p>
-        <p id="p108">Later, KJ brought in a classmate of his, Ryan. He’s now one of our core members. He’s a lovely guy, quiet and utterly dependable.</p>
+        <p id="p108">Later, KJ invited his classmate Ryan to join the community. Ryan’s now one of our core members. He’s a lovely guy, quiet and utterly dependable.</p>
         <h2 id="chapter-6"><span aria-hidden="true">06</span>Trying it on our own fork first</h2>
         <p id="p110">As we talked more with vime, we needed an answer to that question we’d been carrying around.</p>
         <p id="p111">What could RL-Kernel actually do for an existing post-training framework?</p>
@@ -186,7 +186,7 @@
         <p id="p150">Then I met Fuwei, the friend I’d spoken to on the phone the day we went open source.</p>
         <p id="p151">We’d arranged to have a meal at a mall near his office. He’d also invited several technical experts from his team.</p>
         <p id="p152">I spent practically the entire meal excitedly explaining what RL-Kernel was for, where development stood, and what we planned to do next, answering questions as I went.</p>
-        <p id="p153">At one point Fuwei interrupted me:</p>
+        <p id="p153">As I went on, Fuwei gave me a gentle reminder:</p>
         <blockquote id="p154">“You’ve barely touched your food. Have a bite first.”</blockquote>
         <p id="p155">I really was a little excited.</p>
         <p id="p156">We set up a group chat after the meal. I immediately sent a message to the guys in our community.</p>
@@ -203,7 +203,7 @@
         <p id="p167">Yuhan had been working hard to move things along. We had an initial meeting, and afterward he told me that Liz was very interested in the project and wanted to set up another call to hear more.</p>
         <p id="p168">Almost everyone on RL-Kernel’s core team joined that meeting.</p>
         <p id="p169">Even Jiajie, who usually stayed up late, set an alarm and hauled himself out of bed early that morning.</p>
-        <p id="p170">By the end of the meeting we’d agreed to work together. We opened a Slack channel, Liz’s team gave us access to an MI300X server, and Yuhan checked in on our progress from time to time.</p>
+        <p id="p170">After the meeting, we agreed to work together and set up a Slack channel. Liz’s team gave us access to an MI300X server, and Yuhan checked in on our progress from time to time.</p>
         <p id="p171">Around the same time, EmbeddedLLM provided an H100 SXM server for our CUDA development. That was the machine we used for the CUDA work in v0.1.0.</p>
         <p id="p172">If you’re building an open-source AI infrastructure project, sooner or later you have to talk about compute.</p>
         <p id="p173">An operator works on one GPU. Does it still give the right answer on several? What happens when you take something you’ve tested on NVIDIA GPUs and run it on AMD hardware? Can training and rollout still agree when they use different parallel layouts?</p>
@@ -249,8 +249,8 @@
         <p id="p213">That summer, a few of us on the core team talked about where large-model architectures were heading. It was time to tackle train–rollout consistency for mixture-of-experts models, too.</p>
         <p id="p214">We settled on DeepSeek-V4.</p>
         <p id="p215">Back in Singapore, I posted on Xiaohongshu inviting anyone interested in train–rollout consistency for MoE models to join us.</p>
-        <p id="p216">To my surprise, that one post brought together a whole group of people who loved open source, low-level systems, and kernel optimization. Months later, their work on DeepSeek-V4 consistency on CUDA would appear on the official verl blog.</p>
-        <p id="p217">We started by setting up several development groups. Zhang Jian, Jiajie, Siru, Xiaosong, Chutian, KJ, and I each took one. We broke the work down by module and let people choose their own tasks.</p>
+        <p id="p216">To my surprise, that one post brought together a whole group of people who loved open source, low-level systems, and kernel optimization. Months later, the official verl blog featured our work on train–rollout consistency for DeepSeek-V4 on CUDA, including their contributions.</p>
+        <p id="p217">We set up several group chats for the development work. Zhang Jian, Jiajie, Siru, Xiaosong, Chutian, KJ, and I each ran one. We broke the plan down by module and let everyone pick the tasks they wanted to work on.</p>
         <p id="p218">DeepSeek-V4 took a long time. Everyone had to fit the project around work or school, so people contributed at different stages, whenever they had time.</p>
         <p id="p219">Some joined the early design discussions. Some wrote operators. Others tested and validated them, and still others brought everything together at the end.</p>
         <p id="p220">As we got close to the finish, KJ and I talked it over. We were about to start working directly with verl, and KJ would take the lead on getting DeepSeek-V4 across the line on CUDA.</p>
@@ -282,10 +282,10 @@
         <p id="p246">Jiale and I got on the phone and traded ideas about where AReaL and RL-Kernel might work together. He gave me a lot of good advice.</p>
         <p id="p247">We were stretched pretty thin getting v0.1.0 out the door, though. It took us until near the end of the year to really get going on this.</p>
         <p id="p248">Huihong represented RL-Kernel at one of AReaL’s biweekly meetings, introduced the project, and brought back feedback from their team. With Jiajie, Huihong, Ziyi, Wenbo, and others pushing it forward, we published the roadmap for the next stage of AReaL × RL-Kernel.</p>
-        <p id="p249">We first got in touch with Moore Threads through GitHub.</p>
+        <p id="p249">A GitHub issue first put us on the path to working with Moore Threads.</p>
         <p id="p250">Ding Lei opened a PR in the RL-Kernel repo to add MUSA support. I got in touch, and we talked at length about bringing the project to new hardware and where the technology was going.</p>
         <p id="p251">Through him, we met Yehua at Moore Threads.</p>
-        <p id="p252">After a few rounds of discussion, we put together a roadmap covering miles, MUSA, CUDA, and the Qwen3.6 family of MoE models.</p>
+        <p id="p252">After a few rounds of discussion, we broke the work on MUSA support down into a roadmap covering miles, CUDA, and the Qwen3.6 family of MoE models.</p>
         <p id="p253">Wenbo, Ziyi, Yingce, and other community members have been driving that work, with a lot of help from outside contributors.</p>
         <p id="p254">Then there’s Ascend.</p>
         <p id="p255">You might remember that Zhang Jian and Chen Yang started writing Ascend operators just as we went open source. A few months later, I met Haodong on Xiaohongshu. Thanks to his efforts, we had an opportunity to work more closely with the Huawei team.</p>
@@ -310,7 +310,7 @@
         <p id="p274">To me, that’s one of the most interesting things about open source.</p>
         <h2 id="chapter-14"><span aria-hidden="true">14</span>Six months later, back in Kuala Lumpur</h2>
         <p id="p276">In November, I returned to Kuala Lumpur to speak at a Google developer conference about our work on RL-Kernel. There were developers in the audience from all over the world.</p>
-        <p id="p277">It felt strange standing up there.</p>
+        <p id="p277">It felt almost surreal to be standing on that stage.</p>
         <p id="p278">Six months earlier, in that very city, I’d been messaging Ethan, Xiaosong, Jiajie, Siru, and Tao Jie one at a time to ask if they’d like to write some kernels with me.</p>
         <p id="p279">Now it took me quite a while just to explain to the people in front of me what we’d all been up to in those few months.</p>
         <p id="p280">Around then I also joined a vLLM technical session on Bilibili hosted by Zhipeng, and Jiajie gave a talk on behalf of our community at Qingke.</p>
@@ -322,15 +322,15 @@
         <p id="p286">You’re staring at a huge codebase. You don’t know which line to read first or who to ask when you get stuck. It can make all the difference if someone sits down with you for a little while, explains why a module works the way it does, and shows you a place to start.</p>
         <p id="p287">That’s the kind of community I want RL-Align to be.</p>
         <h2 id="chapter-15"><span aria-hidden="true">15</span>A small detour: Postcards across the sea</h2>
-        <p id="p289">In the second half of the year, we made our first batch of RL-Align postcards. The team went over every detail of the design. Once we’d settled on it, we printed 100 cards and started mailing them out from Singapore.</p>
+        <p id="p289">In the second half of the year, we made our first batch of RL-Align postcards. The whole team went over every detail of the design. Once we’d settled on it, we printed 100 cards and began sending them out from Singapore in batches.</p>
         <p id="p290">Those postcards even inspired our website. We all loved the layers of raised and recessed detail on the cards. That’s where we got the idea for the spinning infinity symbol on the RL-Align homepage. For us, infinity meant that if we pulled together, there was no limit to what we could do.</p>
         <p id="p291">We spend so much time talking on GitHub and in group chats. I thought it might be nice to do something a little old-fashioned for a change and give everyone a keepsake.</p>
         <p id="p292">Things didn’t go quite the way we expected.</p>
         <p id="p293">Some people got their cards without a hitch. Others waited for ages without a word. And some of the cards simply got lost on their way across the sea.</p>
-        <p id="p294">When I talked about it with friends later, we came away with a different thought.</p>
+        <p id="p294">Later, as I was talking it over with friends, something occurred to us.</p>
         <p id="p295">Open source brought us together even though we live thousands of miles apart. Some of us have spent months writing code together and sitting through more meetings than we can count without ever meeting in person.</p>
         <p id="p296">Postcards are lovely keepsakes, but when we get the chance, we really ought to go and see one another.</p>
-        <p id="p297">Even if we only get to meet one person at a time. Little by little, we’ll get there.</p>
+        <p id="p297">Even if we can only meet one person at a time, little by little we’ll get there.</p>
         <h2 id="chapter-16"><span aria-hidden="true">16</span>A community should help its people grow</h2>
         <p id="p299">In December, RL-Kernel welcomed three new maintainers: Wenbo, Ziyi, and Yingce.</p>
         <p id="p300">They’ve begun taking on more of the work of running the community, from turning model roadmaps into tasks to discussing designs and reviewing PRs.</p>
@@ -348,18 +348,18 @@
         <p id="p312">I’ve always believed that as reinforcement learning becomes more widely used in post-training large models, numerical consistency between training and inference will be an infrastructure problem worth years of research and investment.</p>
         <p id="p313">We’re willing to keep putting in the work.</p>
         <p id="p314">How far will RL-Kernel go? Honestly, I don’t know.</p>
-        <p id="p315">But imagine that years from now, a researcher using a post-training framework can simply switch on train–rollout consistency. They don’t have to spend days hunting down numerical differences between the two sides, or give up much performance to do it. If a few lines of code we wrote today help make that possible, I think I’d be pretty happy about that.</p>
+        <p id="p315">But imagine that years from now, a researcher using a post-training framework can simply switch on train–rollout consistency. They won’t have to spend ages tracking down numerical differences between training and inference or sacrifice much performance. If a few lines of code we wrote today help make that possible, I think I’d be pretty happy about that.</p>
         <p id="p316">Finally, thank you to everyone who sent in code, reviewed a PR, offered advice, or helped us along the way.</p>
         <p id="p317">Thank you to the companies and open-source communities that put their trust in us early on, and to everyone quietly following RL-Kernel from the other side of the screen.</p>
         <p id="p318">And a special thank-you to the guys who’ve been with me all the way.</p>
         <p id="p319">I know you all have jobs, studies, and lives of your own. It’s no small thing to give up so many evenings and weekends to work through technical questions, talk through problems, and run experiments over and over with people you’d mostly never met when we started.</p>
         <p id="p320">I also want to thank my wife for her understanding and support through it all.</p>
         <p id="p321">Let me borrow a line from a post Jiajie once tagged me in on Xiaohongshu:</p>
-        <blockquote id="p322">“I have a feeling that when I’m seventy, I’ll still be talking to Vensen about that one unforgettable, blazing summer.”</blockquote>
+        <blockquote id="p322">“I have a feeling that when I’m seventy, Vensen and I will still be talking about that unforgettable summer break.”</blockquote>
         <p id="p323">I think he’s right.</p>
         <p id="p324">By then we’ll probably have forgotten how many PRs we submitted, or how many experiments it took to get to zero mismatch.</p>
         <p id="p325">But I’ll probably still remember how Jiajie would head to the lab as soon as he woke up and ask me to spin up the GPUs the moment he sat down. Xiaosong sending me another blog post worth reading. Ethan telling me, “Now we just have to go all out.” And that night in Shanghai when we met for the first time and talked until late.</p>
-        <p id="p326">And of course, I still remember that walk through Datang Everbright City in Xi’an that we never got to take.</p>
+        <p id="p326">And of course, I haven’t forgotten our plans to visit Datang Everbright City in Xi’an. We never did make it there.</p>
         <p id="p327">There are plenty of technical problems waiting for us in 2027.</p>
         <p id="p328">Here’s to 2026 as it draws to a close, to the first year of RL-Kernel, and to that unforgettable, blazing summer.</p>
         <p id="p329" class="signature">Vensen</p>
