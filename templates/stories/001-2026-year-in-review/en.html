@@ -3,7 +3,7 @@
         <div>
           <p class="edition"><a href="{{BASE_PATH}}/stories/">← All stories</a> <span>/</span> Year in review</p>
           <h1>The First Year of<br><em>RL-Kernel</em></h1>
-          <p class="credit">By Vensen, creator of the RL-Kernel open-source project</p>
+          <p class="credit">By Vensen, leader and core maintainer of the RL-Kernel open-source project</p>
           <p class="dateline">December 2026 &nbsp; / &nbsp; Singapore</p>
         </div>
         <div class="cover"><img class="postcard" src="{{BASE_PATH}}/assets/{{COVER}}" width="720" height="460" alt=""></div>
@@ -147,7 +147,7 @@
         <p id="p111">What could RL-Kernel actually do for an existing post-training framework?</p>
         <p id="p112">Jiajie and I decided to find out for ourselves.</p>
         <p id="p113">We forked vime, replaced some of its native operators with RL-Kernel operators, and ran experiments to compare the results before and after the change.</p>
-        <p id="p114">EmbeddedLLM, where I work, provided the compute for those experiments. Now that we had the machines, we could really get down to work.</p>
+        <p id="p114">EmbeddedLLM provided the compute for those experiments. Now that we had the machines, we could really get down to work.</p>
         <p id="p115">Over the next two weeks, Jiajie and I developed a fairly regular work routine.</p>
         <p id="p116">He’d wake up, head to the university lab, and message me as soon as he got to his desk so I could spin up the GPUs. He ran the experiments and logged the results. I checked the data. While his jobs were running, I’d review other PRs from the community.</p>
         <p id="p117">Every day he went back and forth between university work and RL-Align. Whenever either of us made progress, the other usually heard about it right away in a private message.</p>
@@ -204,7 +204,7 @@
         <p id="p168">Almost everyone on RL-Kernel’s core team joined that meeting.</p>
         <p id="p169">Even Jiajie, who usually stayed up late, made a point of setting an alarm and getting up early for the meeting.</p>
         <p id="p170">After the meeting, we officially confirmed our collaboration and set up a Slack channel to stay in touch. Liz’s team provided us with an MI300X server, and Yuhan also checked in from time to time on how development was progressing.</p>
-        <p id="p171">Around the same time, EmbeddedLLM also provided an H100 SXM server to support CUDA development on RL-Kernel. That was the machine we used for the CUDA work in v0.1.0.</p>
+        <p id="p171">Around the same time, EmbeddedLLM provided an H100 SXM server for our CUDA development. That was the machine we used for the CUDA work in v0.1.0.</p>
         <p id="p172">For open-source projects in AI infrastructure, access to compute is a constant concern.</p>
         <p id="p173">An operator gives the right result on one GPU. Does it still work correctly on several? What happens when you take an implementation tested on NVIDIA GPUs and run it on AMD hardware? Can we maintain numerical consistency when training and rollout use different parallel configurations?</p>
         <p id="p174">You can only get so far talking about these questions.</p>
