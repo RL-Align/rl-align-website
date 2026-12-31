@@ -3,7 +3,7 @@
         <div>
           <p class="edition"><a href="{{BASE_PATH}}/stories/">← All stories</a> <span>/</span> Year in review</p>
           <h1>The First Year of<br><em>RL-Kernel</em></h1>
-          <p class="credit">By Vensen, founder of RL-Kernel</p>
+          <p class="credit">By Vensen, leader and core maintainer of the RL-Kernel open-source project</p>
           <p class="dateline">December 2026 &nbsp; / &nbsp; Singapore</p>
         </div>
         <div class="cover"><img class="postcard" src="{{BASE_PATH}}/assets/{{COVER}}" width="720" height="460" alt=""></div>
@@ -35,8 +35,8 @@
         <div class="progress"></div>
       </div>
       <div class="prose">
-        <p id="p2" class="dedication">For every maintainer, contributor, and partner of the RL-Align community and RL-Kernel.</p>
-        <p id="p3">2026 is drawing to a close. A few days ago, at an internal meeting, we discussed writing down the story of RL-Kernel’s first year, both as a look back at the past year and as a keepsake for everyone who took part.</p>
+        <p id="p2" class="dedication">To all the maintainers, contributors, and partners of the RL-Align open-source community and the RL-Kernel project.</p>
+        <p id="p3">2026 is drawing to a close. A few days ago, at an internal community meeting, we discussed writing down the story of RL-Kernel’s first year, both as a look back at the past year and as a keepsake for everyone who took part.</p>
         <p id="p4">So I started looking back through more than six months of our chat history.</p>
         <p id="p5">As I read, many details I’d almost forgotten came back to me. Even now, I find some of those messages interesting to read. Some exchanges that seemed perfectly ordinary at the time later had a considerable influence on the direction RL-Kernel took.</p>
         <p id="p6">Some friends who joined just to give it a try are now maintainers who can independently lead their own areas of work in the community.</p>
@@ -69,7 +69,7 @@
         <p id="p33">“Fantastic! Now I’m fired up again!”</p>
         <p id="p34">And just like that, things got lively.</p>
         <p id="p35">For a little over two weeks, in between committing code and discussing technical approaches, we debated a few equally important questions in our group chat. What should we call the project? What about the community? And what should the logo look like?</p>
-        <p id="p36">We came up with two or three names and put them to a vote. The community became RL-Align. As for the project, we all liked the sound of RL-Kernel, so that settled it.</p>
+        <p id="p36">We came up with two or three names and put them to a vote. We chose RL-Align as the name of our open-source community. As for the project, we all liked the sound of RL-Kernel, so that settled it.</p>
         <p id="p37">We went with Ethan’s design for the logo.</p>
         <p id="p38">I’ve always thought it looked really cool. I even gave it a name once: “The Flame Circuit.”</p>
         <p id="p39">The flame on the left stands for energy, passion, and the vitality of the underlying engine. On the right, the circuit traces and chip nodes have a precise geometric beauty. Together, they capture the thrill of squeezing every bit of performance out of the hardware, with a touch of geeky romance.</p>
@@ -83,7 +83,7 @@
         <p id="p47">That turned out to be a very good call. KJ became central to much of what we did, especially the work on DeepSeek-V4 and V4.1 a few months later. We’ll get to that.</p>
         <p id="p48">Around the same time, Zhang Jian joined us and started working on Ascend operators as part of WS1 and WS2. Chen Yang joined later, and the two of them shared responsibility for our early work on Ascend.</p>
         <p id="p49">We now had CUDA and Ascend development going in parallel.</p>
-        <p id="p50">Going public also meant we were meeting more engineers and researchers working on real online RL systems. Talking to them brought us back to a fundamental question.</p>
+        <p id="p50">After we open-sourced RL-Kernel, we began talking with more engineers and researchers working on online RL systems. Talking to them brought us back to a fundamental question.</p>
         <p id="p51">What problem did we actually want RL-Kernel to solve?</p>
         <p id="p52">Two things left a particularly strong impression on me.</p>
         <p id="p53">A friend who ran an online RL cluster told me their team was working on train–rollout consistency. If we wanted to tackle the same problem with RL-Kernel, there might be a chance to work together.</p>
@@ -120,7 +120,7 @@
         <p id="p84">We spread the word wherever we could.</p>
         <h2 id="chapter-5"><span aria-hidden="true">05</span>More and more interesting people</h2>
         <p id="p86">One of the great joys of open source for me is meeting people whose paths might otherwise never have crossed mine.</p>
-        <p id="p87">I met Kaiyuan on Zhihu. He invited me into the vime group chat. At the time, vime itself had only recently gone public.</p>
+        <p id="p87">I met Kaiyuan on Zhihu. He invited me into the vime group chat. At the time, vime itself had only recently been made public.</p>
         <p id="p88">I told him where I thought RL-Kernel and vime might work together and what we had planned. He came back with a string of very specific technical questions, and I answered each one as best I could.</p>
         <p id="p89">Kaiyuan later recommended RL-Kernel to vime’s core maintainers and let them know we’d love to work with them.</p>
         <p id="p90">Around the same time, we held RL-Kernel’s first public livestream to introduce Roadmap #83.</p>
@@ -219,10 +219,10 @@
         <p id="p183">Drawing on my experience with ROCm in vLLM, I submitted the initial PRs to get the repo working in a ROCm environment. Xiaosong, Jiajie, KJ, Siru, Zhang Jian, and others followed with their own ROCm PRs.</p>
         <p id="p184">We broke development into stages and ran a round of regression tests after merging each small batch of PRs.</p>
         <p id="p185">First, establish train–rollout consistency. Then focus on improving performance.</p>
-        <p id="p186">Around then, meeting every Tuesday and Saturday to share progress gradually became part of our routine.</p>
-        <p id="p187">It was also time to sit down with vime and talk seriously about integration.</p>
+        <p id="p186">Around that time, our online progress meetings every Tuesday and Saturday gradually became part of our routine.</p>
+        <p id="p187">It was also time to begin formal discussions with the vime team about integrating RL-Kernel into vime.</p>
         <p id="p188">As it happens, I first met Shen Ao in person on a hike organized by Zhipeng. Roy, Zhang Jian, and a few others came along too.</p>
-        <p id="p189">From the moment Jiajie and I started running experiments on vime, I knew I didn’t want this to be a toy project. One day, I wanted to sit down with Shen Ao and have a real conversation about working together.</p>
+        <p id="p189">From the moment Jiajie and I started running experiments on vime, I knew I didn’t want this to be a toy project. I wanted to have a serious conversation with Shen Ao one day about how our two projects could work together.</p>
         <p id="p190">Before we began formal discussions, Jiajie completed the comparative experiments.</p>
         <p id="p191">Our thinking was simple. Just telling people that RL-Kernel could achieve bitwise train–rollout consistency wouldn’t be very convincing.</p>
         <p id="p192">We wanted to put the experimental results from native vime side by side with those from vime integrated with RL-Kernel so everyone could see exactly what problem we’d solved.</p>
@@ -259,7 +259,7 @@
         <p id="p223">And KJ actually went and did it.</p>
         <p id="p224">Building on everyone’s earlier work, KJ independently integrated the DeepSeek-V4 CUDA PRs, resolved the conflicts, and ran the end-to-end experiments. He then used that as the basis for completing the corresponding work on DeepSeek-V4.1.</p>
         <p id="p225">The whole process was efficient, and the quality of the work was very high.</p>
-        <p id="p226">Remember the guy who stumbled across us on GitHub two days after we went public and sent in a little bug fix?</p>
+        <p id="p226">Remember the guy who stumbled across us on GitHub two days after we open-sourced RL-Kernel and sent in a little bug fix?</p>
         <p id="p227">That was KJ.</p>
         <p id="p228">I love how open source works sometimes.</p>
         <p id="p229">Meanwhile, our work on DeepSeek-V4 for ROCm with several teams at AMD was also nearing completion.</p>
