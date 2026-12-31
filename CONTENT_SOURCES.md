@@ -115,3 +115,10 @@ The user requested removal of the entire Performance / With the evidence section
 - Added after verl at the project maintainer’s request, following the MiniMax H3 collaboration documented in [verl-omni × RL-Kernel](https://verl-project.github.io/posts/2026-12-25-rl-kernel-zero-mismatch-minimax-h3/).
 - Links to https://github.com/verl-project/verl-omni. The white text wordmark uses the site’s bundled font; no new logo asset or runtime dependency is introduced.
 - verl-omni is the multimodal RL training framework. vLLM-Omni is the rollout engine used in this integration; this addition does not add vLLM or vLLM-Omni to the partner list.
+
+## 404 postcard, 2026-12-31
+
+- `assets/postcard/front.webp` and `back.webp` reproduce the two sides of the printed RL-Align community postcard, from photographs of a printed card supplied by the user. The liquid metal shapes, glows, and robotic hand come from the photographs, with perspective, camera noise, and glare corrected.
+- The wording is unchanged. Lettering was reset over the photographed positions: body text in DM Sans, the URL in Spline Sans Mono, and headings in Montserrat letterforms fitted to the printed ones (all SIL Open Font License, rasterized into the images; no font files are shipped). Headings and the URL are therefore close matches, not the original typefaces.
+- The flame and circuit mark comes from `assets/rl-align-logo.png`; the LinkedIn and X marks use the Font Awesome paths in `assets/social/`.
+- The matching `-relief.webp` files are generated from the same shapes to recreate the raised varnish on the printed card.

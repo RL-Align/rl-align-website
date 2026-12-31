@@ -1,0 +1,27 @@
+.not-found { overflow-x: clip; }
+.not-found-inner { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: calc(100svh - 89px); padding-block: 34px 38px; text-align: center; }
+.not-found h1 { font-size: clamp(2.5rem,4.6vw,3.9rem); letter-spacing: -.035em; line-height: 1.1; margin-top: 8px; text-wrap: balance; }
+.not-found h1 span { color: var(--accent); }
+/* The card gives way on short windows so the way home stays in view. */
+.postcard-3d { position: relative; width: min(100%, 680px, max(300px, calc((100svh - 477px) * 1.4095))); margin: 36px 0 0; }
+.postcard-stage { position: relative; aspect-ratio: 1600/1135; border-radius: 6px; }
+.postcard-stage::before { content: ''; position: absolute; inset: -14% -18%; background: radial-gradient(closest-side at 32% 56%,#ff8a5221,transparent), radial-gradient(closest-side at 70% 42%,#6d6bff1f,transparent); pointer-events: none; }
+.postcard-stage img { position: relative; width: 100%; border-radius: 5px; box-shadow: 0 0 0 1px #ffffff1c, 0 24px 60px #000a; }
+.postcard-stage canvas { position: absolute; left: -18%; top: -18%; width: 136%; height: 136%; opacity: 0; pointer-events: none; }
+.has-3d .postcard-stage { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.has-3d .postcard-stage img { visibility: hidden; }
+.has-3d .postcard-stage canvas { opacity: 1; }
+.has-3d[data-dragging] .postcard-stage { cursor: grabbing; }
+.postcard-controls { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0 18px; min-height: 44px; margin-top: 18px; font-size: .875rem; color: var(--dim); }
+.postcard-flip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 4px; border: 0; background: transparent; color: var(--muted); font-weight: 400; }
+.postcard-flip:hover { color: var(--accent); }
+.not-found-note { max-width: 72ch; margin-top: 8px; color: var(--muted); font-size: 1.0625rem; text-wrap: balance; }
+.not-found-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px 27px; margin-top: 20px; }
+@media (max-width: 780px) {
+  .not-found-inner { min-height: calc(100svh - 77px); padding-block: 40px 48px; }
+  .postcard-3d { width: min(100%,560px); }
+}
+@media (forced-colors: active) {
+  .not-found h1 span { color: CanvasText; }
+  .postcard-flip { border: 1px solid ButtonText; }
+}

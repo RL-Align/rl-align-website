@@ -26,7 +26,8 @@ Rust 负责读取配置、渲染模板并生成网页。浏览器接收的是静
 | 改首页 3D 无限符号、旋转速度、金属反光 | `assets/infinity.js` |
 | 改网站标题、介绍、GitHub、文档、社交平台链接、邮箱 | `site.conf` |
 | 改安装命令 | `content/install-cuda.sh`、`content/install-rocm.sh`、`content/install-python.sh` |
-| 改 404 页面 | `templates/404.html` |
+| 改 404 页面 | `templates/404.html`、`assets/not-found.css` |
+| 改 404 页面的 3D 明信片 | `assets/postcard-3d.js`、`assets/postcard/` |
 | 替换图片、Logo、字体 | `assets/`，保留相应来源与许可证 |
 | 查找保留的架构图素材（首页已移除） | `assets/architecture.png`、`assets/architecture-overview.svg`、`assets/architecture-overview-mobile.svg` |
 | 增加页面的构建逻辑 | `src/main.rs` |
@@ -132,3 +133,13 @@ py -3 -m http.server 8080 --directory dist
 动画限制在每秒最多 30 帧，并限制画布分辨率。访问者可以通过图注旁的按钮暂停或继续；页面不可见或符号滚出视野时自动停转。系统开启减少动态效果时显示静止的 3D 画面。
 
 `assets/alignment-chrome.webp` 仍作为无 JavaScript、WebGL 不可用或图形上下文丢失时的静态回退图。请保留该文件，避免不支持 3D 的设备出现空白。
+
+## 404 页面的 3D 明信片
+
+`assets/postcard-3d.js` 使用浏览器原生 WebGL 渲染社区明信片，没有第三方依赖。拖动可旋转，松手后带惯性并停在最近的一面；点击、“Flip card” 按钮、Enter 或空格翻面，方向键旋转，Escape 复位。卡片静止时不再绘制。
+
+`REST_YAW`、`REST_PITCH` 控制静止角度，`environment()` 控制反光，`tick()` 中的 `26` 和 `7.2` 是回弹的刚度与阻尼。
+
+`assets/postcard/` 中 `front.webp`、`back.webp` 是两面的图案（1600 × 1135）。`front-relief.webp`、`back-relief.webp` 是凹凸图（1200 × 2556），从上到下依次为法线 x、法线 y 和亮膜范围三张灰度图。替换图案时，对应的凹凸图需要一起更新，尺寸变化时同步修改 `templates/404.html` 中的宽高。
+
+没有 JavaScript 或 WebGL 时显示正面静态图；系统开启减少动态效果时，翻面直接切换。404 页面会出现在任意深度的网址下，资源必须使用 `{{BASE_PATH}}/` 开头的路径。
